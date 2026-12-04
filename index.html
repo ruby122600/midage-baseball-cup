@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172b43">
+  <meta name="description" content="中年不服輸盃｜青春可以退場，勝負不能投降。">
+  <title>中年不服輸盃｜官方邀請函</title>
+  <style>
+    :root {
+      --navy: #172b43;
+      --red: #c94b3c;
+      --blue: #3975a5;
+      --cream: #f7f0df;
+      --gold: #d7ad62;
+      --ink: #243044;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 75px 20px 65px;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at center, #34506b 0%, #172b43 72%);
+      border-bottom: 8px solid var(--gold);
+    }
+
+    .hero::before, .hero::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold);
+      font-size: 80px;
+      opacity: .35;
+    }
+
+    .hero::before { left: 8%; top: 12%; }
+    .hero::after { right: 8%; bottom: 10%; }
+
+    .eyebrow {
+      letter-spacing: 5px;
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-size: clamp(42px, 9vw, 76px);
+      line-height: 1.2;
+      margin: 20px 0 12px;
+      letter-spacing: 5px;
+      text-shadow: 4px 5px 0 rgba(0,0,0,.2);
+    }
+
+    .subtitle {
+      font-size: 17px;
+      letter-spacing: 3px;
+      color: #f4dfb6;
+    }
+
+    .baseball {
+      font-size: 60px;
+      margin: 25px 0 5px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      padding: 8px 22px;
+      margin-top: 25px;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .container {
+      width: min(900px, 90%);
+      margin: auto;
+    }
+
+    section { padding: 55px 0; }
+
+    .section-title {
+      text-align: center;
+      font-size: 27px;
+      color: var(--navy);
+      letter-spacing: 3px;
+      margin: 0 0 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #887c69;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+    }
+
+    .intro {
+      text-align: center;
+      font-size: 16px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .info-card {
+      background: #fffdf7;
+      padding: 22px;
+      border: 1px solid #e4d8c1;
+      border-radius: 5px;
+      box-shadow: 3px 4px 0 #e5d8c1;
+    }
+
+    .info-card .label {
+      color: #9b7b48;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .info-card .value {
+      font-size: 19px;
+      font-weight: bold;
+      color: var(--navy);
+      margin-top: 6px;
+    }
+
+    .pending {
+      font-size: 13px;
+      color: #a18b6c;
+      font-weight: normal;
+    }
+
+    .teams {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .team {
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      border-radius: 5px;
+      box-shadow: 4px 5px 0 rgba(0,0,0,.12);
+    }
+
+    .team.red { background: var(--red); }
+    .team.blue { background: var(--blue); }
+
+    .team .letter {
+      font-size: 13px;
+      letter-spacing: 4px;
+      opacity: .85;
+    }
+
+    .team h3 {
+      font-size: 25px;
+      margin: 12px 0;
+    }
+
+    .team .symbol { font-size: 38px; }
+
+    .notice {
+      background: #fffdf7;
+      border-left: 5px solid var(--gold);
+      padding: 22px;
+      margin-top: 22px;
+    }
+
+    .notice h3 { margin-top: 0; color: var(--navy); }
+
+    .notice ul { padding-left: 22px; margin-bottom: 0; }
+
+    .schedule {
+      border-left: 2px solid var(--gold);
+      margin: 25px 0 0 12px;
+      padding-left: 25px;
+    }
+
+    .schedule-item {
+      position: relative;
+      padding-bottom: 25px;
+    }
+
+    .schedule-item::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--red);
+      left: -32px;
+      top: 7px;
+    }
+
+    .schedule-item strong { color: var(--navy); }
+
+    .cta {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .cta h2 {
+      font-size: 28px;
+      letter-spacing: 3px;
+    }
+
+    .cta p { color: #e6d7bb; }
+
+    button {
+      border: 0;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: bold;
+      padding: 13px 27px;
+      border-radius: 3px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: .2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #edc77f;
+    }
+
+    footer {
+      background: #101f31;
+      color: #c8c1b2;
+      text-align: center;
+      padding: 22px 10px;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .info-grid, .teams { grid-template-columns: 1fr; }
+      .hero { padding: 60px 15px; }
+      section { padding: 42px 0; }
+      .info-card { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    THE NEVER GIVE UP CUP · EST. 2026
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">2026 · FRIENDS BASEBALL EVENT</div>
+    <div class="baseball">⚾</div>
+    <h1>中年不服輸盃</h1>
+    <div class="subtitle">青春可以退場，勝負不能投降。</div>
+    <div class="hero-tag">OFFICIAL INVITATION</div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <h2 class="section-title">這不是一場普通的比賽</h2>
+        <div class="section-sub">THE STORY BEGINS</div>
+        <p class="intro">
+          年紀可以增長，體力可以下降，<br>
+          但我們對勝負的執著，絕對不能輸！<br><br>
+          這一次，不管你是球場老將，還是揮棒新手，<br>
+          都要一起站上球場，打出屬於我們的精彩一局。<br><br>
+          <strong>中年不服輸盃，正式開打！</strong>
+        </p>
+      </div>
+    </section>
+
+    <section style="background:#eee5d3;">
+      <div class="container">
+        <h2 class="section-title">賽事資訊</h2>
+        <div class="section-sub">EVENT INFORMATION</div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="label">📅 比賽日期 DATE</div>
+            <div class="value"><span class="pending">待公布</span></div>
+          </div>
+          <div class="info-card">
+            <div class="label">⏰ 活動時間 TIME</div>
+            <div class="value"><span class="pending">待公布</span></div>
+          </div>
+          <div class="info-card">
+            <div class="label">📍 比賽地點 VENUE</div>
+            <div class="value"><span class="pending">待公布</span></div>
+          </div>
+          <div class="info-card">
+            <div class="label">👕 服裝規定 DRESS CODE</div>
+            <div class="value"><span class="pending">待公布</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">本屆參賽隊伍</h2>
+        <div class="section-sub">MEET THE TEAMS</div>
+
+        <div class="teams">
+          <div class="team red">
+            <div class="symbol">🔴</div>
+            <div class="letter">TEAM A · RED</div>
+            <h3>實力不詳隊</h3>
+            <div>實力深不可測，自己也不知道。</div>
+          </div>
+
+          <div class="team blue">
+            <div class="symbol">🔵</div>
+            <div class="letter">TEAM B · BLUE</div>
+            <h3>輸了不認隊</h3>
+            <div>只要不承認，就不算輸。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#eee5d3;">
+      <div class="container">
+        <h2 class="section-title">比賽流程</h2>
+        <div class="section-sub">GAME DAY SCHEDULE</div>
+
+        <div class="schedule">
+          <div class="schedule-item">
+            <strong>集合報到</strong>
+            <div>集合時間與地點待公布</div>
+          </div>
+          <div class="schedule-item">
+            <strong>分隊與賽前準備</strong>
+            <div>確認隊伍、熱身、準備開打</div>
+          </div>
+          <div class="schedule-item">
+            <strong>正式開賽</strong>
+            <div>中年不服輸盃正式開打！</div>
+          </div>
+          <div class="schedule-item">
+            <strong>頒獎與合照</strong>
+            <div>留下值得紀念的勝利（或藉口）</div>
+          </div>
+          <div class="schedule-item">
+            <strong>賽後聚餐</strong>
+            <div>餐廳與時間待公布</div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <h3>⚾ 比賽規則與注意事項</h3>
+          <ul>
+            <li>比賽規則將於確認後正式公告。</li>
+            <li>請穿著指定隊伍服裝或識別配件。</li>
+            <li>請依照活動通知準時抵達。</li>
+            <li>安全第一，友誼第二，勝負第三……才怪！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>準備好上場了嗎？</h2>
+      <p>不管幾歲，站上球場的那一刻，我們都是球員。</p>
+      <p>這一次，拒絕認老！</p>
+      <button id="shareBtn" type="button">分享活動邀請</button>
+      <p id="shareStatus" aria-live="polite" style="font-size:13px;"></p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 中年不服輸盃 · ALL RIGHTS RESERVED
+    <div>PLAY HARD · STAY YOUNG · NEVER GIVE UP</div>
+  </footer>
+
+  <script>
+    const shareBtn = document.getElementById("shareBtn");
+    const shareStatus = document.getElementById("shareStatus");
+
+    shareBtn.addEventListener("click", async () => {
+      const shareData = {
+        title: "中年不服輸盃",
+        text: "青春可以退場，勝負不能投降！一起來參加中年不服輸盃！",
+        url: window.location.href
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+          shareStatus.textContent = "邀請分享完成！";
+        } else {
+          await navigator.clipboard.writeText(
+            shareData.text + "\n" + shareData.url
+          );
+          shareStatus.textContent = "邀請文字與網址已複製，可以傳給朋友囉！";
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          shareStatus.textContent = "分享功能暫時無法使用，請直接複製網址分享。";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
