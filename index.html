@@ -1,436 +1,366 @@
+from pathlib import Path
 
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#172b43">
-  <meta name="description" content="中年不服輸盃｜青春可以退場，勝負不能投降。">
-  <title>中年不服輸盃｜官方邀請函</title>
-  <style>
-    :root {
-      --navy: #172b43;
-      --red: #c94b3c;
-      --blue: #3975a5;
-      --cream: #f7f0df;
-      --gold: #d7ad62;
-      --ink: #243044;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.7;
-    }
-
-    .topbar {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 10px;
-      font-size: 12px;
-      letter-spacing: 3px;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-      padding: 75px 20px 65px;
-      color: var(--cream);
-      background:
-        radial-gradient(ellipse at center, #34506b 0%, #172b43 72%);
-      border-bottom: 8px solid var(--gold);
-    }
-
-    .hero::before, .hero::after {
-      content: "✦";
-      position: absolute;
-      color: var(--gold);
-      font-size: 80px;
-      opacity: .35;
-    }
-
-    .hero::before { left: 8%; top: 12%; }
-    .hero::after { right: 8%; bottom: 10%; }
-
-    .eyebrow {
-      letter-spacing: 5px;
-      font-size: 13px;
-      color: var(--gold);
-    }
-
-    h1 {
-      font-size: clamp(42px, 9vw, 76px);
-      line-height: 1.2;
-      margin: 20px 0 12px;
-      letter-spacing: 5px;
-      text-shadow: 4px 5px 0 rgba(0,0,0,.2);
-    }
-
-    .subtitle {
-      font-size: 17px;
-      letter-spacing: 3px;
-      color: #f4dfb6;
-    }
-
-    .baseball {
-      font-size: 60px;
-      margin: 25px 0 5px;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      border: 1px solid var(--gold);
-      padding: 8px 22px;
-      margin-top: 25px;
-      letter-spacing: 2px;
-      color: var(--gold);
-    }
-
-    .container {
-      width: min(900px, 90%);
-      margin: auto;
-    }
-
-    section { padding: 55px 0; }
-
-    .section-title {
-      text-align: center;
-      font-size: 27px;
-      color: var(--navy);
-      letter-spacing: 3px;
-      margin: 0 0 10px;
-    }
-
-    .section-sub {
-      text-align: center;
-      color: #887c69;
-      font-size: 12px;
-      letter-spacing: 3px;
-      margin-bottom: 30px;
-    }
-
-    .intro {
-      text-align: center;
-      font-size: 16px;
-      max-width: 650px;
-      margin: auto;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .info-card {
-      background: #fffdf7;
-      padding: 22px;
-      border: 1px solid #e4d8c1;
-      border-radius: 5px;
-      box-shadow: 3px 4px 0 #e5d8c1;
-    }
-
-    .info-card .label {
-      color: #9b7b48;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-
-    .info-card .value {
-      font-size: 19px;
-      font-weight: bold;
-      color: var(--navy);
-      margin-top: 6px;
-    }
-
-    .pending {
-      font-size: 13px;
-      color: #a18b6c;
-      font-weight: normal;
-    }
-
-    .teams {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .team {
-      color: white;
-      text-align: center;
-      padding: 30px 15px;
-      border-radius: 5px;
-      box-shadow: 4px 5px 0 rgba(0,0,0,.12);
-    }
-
-    .team.red { background: var(--red); }
-    .team.blue { background: var(--blue); }
-
-    .team .letter {
-      font-size: 13px;
-      letter-spacing: 4px;
-      opacity: .85;
-    }
-
-    .team h3 {
-      font-size: 25px;
-      margin: 12px 0;
-    }
-
-    .team .symbol { font-size: 38px; }
-
-    .notice {
-      background: #fffdf7;
-      border-left: 5px solid var(--gold);
-      padding: 22px;
-      margin-top: 22px;
-    }
-
-    .notice h3 { margin-top: 0; color: var(--navy); }
-
-    .notice ul { padding-left: 22px; margin-bottom: 0; }
-
-    .schedule {
-      border-left: 2px solid var(--gold);
-      margin: 25px 0 0 12px;
-      padding-left: 25px;
-    }
-
-    .schedule-item {
-      position: relative;
-      padding-bottom: 25px;
-    }
-
-    .schedule-item::before {
-      content: "";
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--red);
-      left: -32px;
-      top: 7px;
-    }
-
-    .schedule-item strong { color: var(--navy); }
-
-    .cta {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 50px 20px;
-    }
-
-    .cta h2 {
-      font-size: 28px;
-      letter-spacing: 3px;
-    }
-
-    .cta p { color: #e6d7bb; }
-
-    button {
-      border: 0;
-      background: var(--gold);
-      color: var(--navy);
-      font-size: 15px;
-      font-weight: bold;
-      padding: 13px 27px;
-      border-radius: 3px;
-      cursor: pointer;
-      margin-top: 15px;
-      transition: .2s;
-    }
-
-    button:hover {
-      transform: translateY(-2px);
-      background: #edc77f;
-    }
-
-    footer {
-      background: #101f31;
-      color: #c8c1b2;
-      text-align: center;
-      padding: 22px 10px;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-
-    @media (max-width: 600px) {
-      .info-grid, .teams { grid-template-columns: 1fr; }
-      .hero { padding: 60px 15px; }
-      section { padding: 42px 0; }
-      .info-card { padding: 18px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b46">
+<meta name="description" content="中年不服輸盃｜朋友們的樂樂棒球友誼賽。七人制、五戰三勝，熱血開打！">
+<title>中年不服輸盃｜FRIENDSHIP BASEBALL DAY</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --navy:#172b46;--navy2:#223d5d;--ink:#1e2b3b;--muted:#6e7885;
+ --paper:#f5f1e8;--white:#fffdf8;--line:#ded8cc;--red:#d84b46;--red2:#f0b0a6;
+ --blue:#3475b8;--blue2:#b7d0e6;--gold:#d7a94d;--grass:#637f67;
+ --serif:Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;line-height:1.75}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.topline{height:5px;background:linear-gradient(90deg,var(--red) 0 50%,var(--blue) 50%)}
+header{position:sticky;top:0;z-index:30;background:rgba(245,241,232,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,43,70,.12)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:900;letter-spacing:.08em;font-size:17px}
+.brand-mark{width:37px;height:37px;border:1.5px solid var(--navy);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:19px}
+.brand small{display:block;font:700 9px 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:var(--muted);margin-top:-3px}
+.navlinks{display:flex;align-items:center;gap:25px;font-size:12px;font-weight:800;letter-spacing:.05em;color:#526071}
+.navlinks a{position:relative;padding:8px 0}
+.navlinks a:after{content:"";position:absolute;left:0;bottom:2px;width:0;height:2px;background:var(--red);transition:.25s}
+.navlinks a:hover:after{width:100%}
+.menu{display:none;border:1px solid var(--line);background:var(--white);border-radius:3px;padding:8px 12px;color:var(--navy);font-size:20px}
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;min-height:600px;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,34,56,.98) 0%,rgba(17,34,56,.91) 43%,rgba(17,34,56,.22) 100%);z-index:1}
+.hero:after{content:"";position:absolute;inset:0;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:54px 54px}
+.hero-art{position:absolute;right:-2%;top:0;width:min(67%,850px);height:100%;opacity:.97}
+.hero .wrap{position:relative;z-index:2;padding:90px 0 86px}
+.kicker{display:flex;align-items:center;gap:12px;color:#e8c77e;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.kicker:before{content:"";width:34px;height:2px;background:var(--red2)}
+.hero h1{font-size:clamp(48px,7.3vw,94px);line-height:1.08;letter-spacing:.03em;margin:23px 0 12px;font-weight:900}
+.hero h1 span{display:block;color:#e8c77e;font-family:'Barlow Condensed',sans-serif;font-size:.42em;letter-spacing:.19em;font-weight:700;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:#f1a69c}
+.hero-copy{max-width:480px;color:#d7e0e9;font-size:15px;line-height:2;margin:0}
+.hero-meta{display:flex;gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.22);max-width:470px}
+.hero-meta div{padding:15px 25px 0 0;margin-right:25px;border-right:1px solid rgba(255,255,255,.2)}
+.hero-meta div:last-child{border:0}
+.hero-meta b{display:block;font:800 27px 'Barlow Condensed',sans-serif;color:#fff;line-height:1.2}
+.hero-meta span{font-size:10px;letter-spacing:.12em;color:#c3cfdb}
+.hero-link{display:inline-flex;align-items:center;gap:15px;margin-top:34px;padding:12px 18px;border:1px solid rgba(255,255,255,.55);font-size:12px;font-weight:800;letter-spacing:.08em;transition:.2s}
+.hero-link:hover{background:#fff;color:var(--navy)}
+.hero-link i{font-style:normal;font-size:18px}
+.ticker{background:#e6ddcc;color:var(--navy);overflow:hidden;border-bottom:1px solid #d5cbb9}
+.ticker-inner{display:flex;justify-content:space-between;gap:22px;padding:12px 0;white-space:nowrap;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.16em}
+.ticker strong{color:var(--red)}
+section{padding:92px 0}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px}
+.section-index{font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:var(--red);display:block;margin-bottom:8px}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.2;letter-spacing:.02em;color:var(--navy);margin:0;font-weight:900}
+.section-desc{max-width:420px;color:var(--muted);font-size:13px;margin:0}
+.event-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.event-feature{background:var(--navy);color:#fff;min-height:265px;padding:34px;position:relative;overflow:hidden}
+.event-feature:after{content:"";position:absolute;right:-55px;bottom:-110px;width:270px;height:270px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.04),0 0 0 48px rgba(255,255,255,.03)}
+.event-feature .mini{font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:#e8c77e}
+.event-feature h3{font-size:27px;margin:13px 0 5px;position:relative;z-index:1}
+.event-feature p{color:#cbd6e1;font-size:13px;max-width:390px;position:relative;z-index:1}
+.event-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--white);padding:25px;min-height:132px}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.stat strong{display:block;color:var(--navy);font:800 32px 'Barlow Condensed',sans-serif;margin:7px 0 0}
+.stat small{font-size:11px;color:var(--muted)}
+.venue-heading{margin:45px 0 17px;display:flex;align-items:center;gap:15px}
+.venue-heading h3{font-size:17px;color:var(--navy);margin:0}
+.venue-heading span{font:700 11px 'Barlow Condensed',sans-serif;color:var(--muted);letter-spacing:.15em}
+.venue-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.venue{background:var(--white);border:1px solid var(--line);padding:21px 22px;position:relative}
+.venue:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.venue .num{font:700 11px 'Barlow Condensed',sans-serif;color:var(--red);letter-spacing:.16em}
+.venue strong{display:block;font-size:19px;color:var(--navy);margin:5px 0}
+.venue p{font-size:12px;color:var(--muted);margin:0}
+.venue-note{font-size:12px;color:var(--muted);margin-top:12px}
+.teams-section{background:#e9e3d8}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.team-card{min-height:260px;position:relative;overflow:hidden;padding:30px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.team-card.red{background:#a83e3b}
+.team-card.blue{background:#285b8d}
+.team-card:after{content:"";position:absolute;right:-28px;bottom:-115px;width:280px;height:280px;border:1px solid rgba(255,255,255,.35);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.06),0 0 0 50px rgba(255,255,255,.04)}
+.team-label{font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.2em;opacity:.85}
+.team-card h3{font-size:clamp(28px,4vw,39px);margin:8px 0 3px;position:relative;z-index:1}
+.team-card p{margin:0;font-size:13px;color:rgba(255,255,255,.83);position:relative;z-index:1}
+.team-bottom{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.team-bottom span{font:800 14px 'Barlow Condensed',sans-serif;letter-spacing:.15em}
+.team-bottom b{font:900 48px 'Barlow Condensed',sans-serif;opacity:.75}
+.schedule-layout{display:grid;grid-template-columns:260px 1fr;gap:38px;align-items:start}
+.schedule-aside{position:sticky;top:110px}
+.schedule-aside .big-number{font:900 88px/.9 'Barlow Condensed',sans-serif;color:var(--red)}
+.schedule-aside h3{font-size:20px;color:var(--navy);margin:12px 0}
+.schedule-aside p{font-size:13px;color:var(--muted)}
+.schedule-aside .note{border-left:3px solid var(--gold);padding:12px 0 12px 15px;font-size:12px;color:var(--muted);margin-top:22px}
+.timeline{border-top:1px solid var(--line)}
+.timeline-row{display:grid;grid-template-columns:135px 1fr 115px;gap:18px;padding:17px 15px;border-bottom:1px solid var(--line);align-items:center}
+.timeline-row:nth-child(even){background:rgba(255,253,248,.6)}
+.timeline-time{font:700 16px 'Barlow Condensed',sans-serif;color:var(--red);letter-spacing:.04em}
+.timeline-title{font-weight:800;color:var(--navy);font-size:14px}
+.timeline-detail{font-size:11px;color:var(--muted);text-align:right}
+.timeline-row.match .timeline-title:before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin:0 10px 1px 0}
+.schedule-foot{margin-top:18px;padding:17px 20px;background:#e8e1d4;border-left:3px solid var(--gold);font-size:12px;color:#5f625e}
+.rules-section{background:var(--navy);color:#fff}
+.rules-section h2{color:#fff}
+.rules-section .section-index{color:#e8c77e}
+.rules-section .section-desc{color:#c0cbd7}
+.rule-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16)}
+.rule{background:var(--navy);padding:25px 27px;min-height:158px;position:relative}
+.rule-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.rule-no{font:800 25px 'Barlow Condensed',sans-serif;color:#e8c77e}
+.rule h3{font-size:16px;margin:0;color:#fff}
+.rule p{font-size:12px;color:#c5d0dc;margin:0;line-height:1.9}
+.rule.pending{background:#263d5b}
+.pending-tag{display:inline-block;border:1px solid #e8c77e;color:#e8c77e;padding:2px 7px;font-size:10px;margin-left:8px;letter-spacing:.06em}
+.rule-note{margin-top:20px;color:#cbd5df;font-size:12px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+.notice-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:25px}
+.uniform-card{background:#e7dfd0;padding:30px;position:relative;overflow:hidden}
+.uniform-card h3{font-size:24px;color:var(--navy);margin:0 0 8px}
+.uniform-card p{font-size:13px;color:#626b72;margin:0}
+.uniform-visual{display:flex;gap:15px;margin-top:27px;align-items:end}
+.shirt{width:92px;height:86px;position:relative;display:grid;place-items:center;font-size:11px;font-weight:900;color:#6a7075}
+.shirt.white{background:#fffdf8;clip-path:polygon(25% 0,42% 8%,58% 8%,75% 0,100% 24%,84% 43%,73% 34%,73% 100%,27% 100%,27% 34%,16% 43%,0 24%)}
+.shirt.dark{background:#26384c;clip-path:polygon(25% 0,42% 8%,58% 8%,75% 0,100% 24%,84% 43%,73% 34%,73% 100%,27% 100%,27% 34%,16% 43%,0 24%);color:#fff}
+.uniform-caption{font-size:10px;color:var(--muted);margin-top:9px}
+.notice-list{border-top:1px solid var(--line)}
+.notice-item{display:flex;gap:17px;padding:18px 0;border-bottom:1px solid var(--line)}
+.notice-icon{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--line);display:grid;place-items:center;color:var(--red);font-size:17px}
+.notice-item strong{display:block;font-size:14px;color:var(--navy)}
+.notice-item p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.warning{margin-top:18px;padding:15px 18px;background:#f0e5cf;border-left:3px solid var(--red);font-size:12px;color:#5c5142}
+.lunch-card{background:var(--white);border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;padding:30px}
+.lunch-label{font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:var(--red)}
+.lunch-card h3{font-size:25px;color:var(--navy);margin:7px 0}
+.lunch-card p{font-size:12px;color:var(--muted);margin:0}
+.lunch-time{text-align:center;border-left:1px solid var(--line);padding-left:30px}
+.lunch-time strong{font:900 48px 'Barlow Condensed',sans-serif;color:var(--red);display:block;line-height:1}
+.lunch-time span{font-size:10px;letter-spacing:.13em;color:var(--muted)}
+footer{background:#101f34;color:#bdc8d4;padding:40px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.footer-title{font-weight:900;color:#fff;font-size:18px;letter-spacing:.08em}
+.footer-title span{color:#e8c77e}
+.footer-sub{font:700 10px 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:#9eacbb;margin-top:4px}
+.footer-right{text-align:right;font-size:11px;color:#9eacbb}
+@media(max-width:850px){
+ .navlinks{gap:14px}.navlinks a{font-size:11px}
+ .hero{min-height:560px}.hero-art{width:80%;right:-20%;opacity:.7}
+ .schedule-layout{grid-template-columns:1fr;gap:15px}.schedule-aside{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center}.schedule-aside .big-number{grid-row:span 2}.schedule-aside h3{margin:0}.schedule-aside p{margin:3px 0}.schedule-aside .note{grid-column:1/-1;margin-top:8px}
+}
+@media(max-width:650px){
+ .wrap{width:min(100% - 32px,1160px)}
+ .nav{height:66px}.menu{display:block}
+ .navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:17px 24px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:9px}
+ .navlinks.open{display:flex}
+ .hero{min-height:620px;align-items:flex-end}.hero-art{width:120%;height:65%;top:-2%;right:-31%;opacity:.65}
+ .hero:before{background:linear-gradient(0deg,rgba(17,34,56,.99) 0%,rgba(17,34,56,.86) 48%,rgba(17,34,56,.18) 100%)}
+ .hero .wrap{padding:210px 0 55px}.hero h1{font-size:clamp(48px,13vw,72px)}
+ .hero-copy{font-size:13px}.hero-meta div{padding-right:14px;margin-right:14px}.hero-meta b{font-size:23px}
+ .ticker-inner{font-size:10px}
+ section{padding:65px 0}
+ .section-top{display:block;margin-bottom:25px}.section-desc{margin-top:12px}
+ .event-grid,.team-grid,.notice-grid{grid-template-columns:1fr}
+ .event-feature{min-height:220px;padding:26px}
+ .venue-list{grid-template-columns:1fr}
+ .team-card{min-height:220px}
+ .timeline-row{grid-template-columns:100px 1fr;gap:8px;padding:14px 10px}
+ .timeline-detail{grid-column:2;text-align:left}
+ .rule-grid{grid-template-columns:1fr}
+ .rule{min-height:auto;padding:21px}
+ .uniform-card{padding:25px}
+ .lunch-card{grid-template-columns:1fr;padding:25px}
+ .lunch-time{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;text-align:left}
+ .footer-inner{display:block}.footer-right{text-align:left;margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-
 <body>
-  <div class="topbar">
-    THE NEVER GIVE UP CUP · EST. 2026
+<div class="topline"></div>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top"><span class="brand-mark">中</span><span>中年不服輸盃<small>FRIENDSHIP BASEBALL DAY</small></span></a>
+  <button class="menu" aria-label="開啟選單" aria-expanded="false" onclick="const n=document.querySelector('.navlinks');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
+  <nav class="navlinks" aria-label="主要導覽">
+   <a href="#info">活動資訊</a><a href="#teams">紅藍隊伍</a><a href="#schedule">活動流程</a><a href="#rules">比賽規則</a><a href="#notice">服裝須知</a><a href="#lunch">賽後聚餐</a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <svg class="hero-art" viewBox="0 0 900 620" role="img" aria-label="棒球打者與球場插畫" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+   <pattern id="grassLines" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 0L48 48M-12 12L12 -12M36 60L60 36" stroke="#dce6ed" stroke-width="1" opacity=".16"/></pattern>
+   <linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78927b"/><stop offset="1" stop-color="#344e4a"/></linearGradient>
+  </defs>
+  <circle cx="590" cy="300" r="265" fill="none" stroke="#e8c77e" stroke-width="1.4" opacity=".5"/>
+  <circle cx="590" cy="300" r="225" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="4 9" opacity=".35"/>
+  <path d="M570 112L835 380L570 590L305 380Z" fill="url(#field)" stroke="#e7d8b8" stroke-width="3" opacity=".92"/>
+  <path d="M570 112L835 380L570 590L305 380Z" fill="url(#grassLines)"/>
+  <path d="M570 176L770 380L570 536L370 380Z" fill="none" stroke="#f4ead6" stroke-width="2" opacity=".9"/>
+  <path d="M570 176L770 380L570 536L370 380Z" fill="none" stroke="#f4ead6" stroke-width="1" stroke-dasharray="7 8" opacity=".5"/>
+  <path d="M570 536L570 176M370 380L770 380" stroke="#f4ead6" stroke-width="1.5" opacity=".65"/>
+  <path d="M570 112L585 127L570 142L555 127Z M835 380L850 395L835 410L820 395Z M570 590L585 605L570 620L555 605Z M305 380L320 395L305 410L290 395Z" fill="#f7f0df" stroke="#bda879" stroke-width="2"/>
+  <!-- stylized batter -->
+  <g transform="translate(575 270) rotate(-13)">
+   <ellipse cx="3" cy="240" rx="110" ry="18" fill="#152b35" opacity=".28"/>
+   <path d="M-42 83Q-64 117 -82 180L-28 202L23 125L48 80Z" fill="#d7dbe0" stroke="#162b42" stroke-width="7" stroke-linejoin="round"/>
+   <path d="M-34 184L-78 254L-45 268L14 210L42 142L4 126Z" fill="#243c58" stroke="#132940" stroke-width="7" stroke-linejoin="round"/>
+   <path d="M-78 251L-101 292L-44 300L-35 266Z" fill="#f2eee4" stroke="#162b42" stroke-width="7"/>
+   <path d="M21 190L46 251L99 263L111 242L76 213L57 154Z" fill="#243c58" stroke="#132940" stroke-width="7" stroke-linejoin="round"/>
+   <path d="M94 246L125 278L165 275L159 254L111 233Z" fill="#f2eee4" stroke="#162b42" stroke-width="7"/>
+   <path d="M-48 79Q-16 44 37 68L63 132L10 172L-56 129Z" fill="#c94c48" stroke="#162b42" stroke-width="8" stroke-linejoin="round"/>
+   <path d="M-44 84L-82 142L-56 158L-9 111" fill="none" stroke="#d7dbe0" stroke-width="20" stroke-linecap="round"/>
+   <path d="M43 84L77 31L101 45L72 115L40 133" fill="#c94c48" stroke="#162b42" stroke-width="8" stroke-linejoin="round"/>
+   <circle cx="-4" cy="35" r="34" fill="#d9a17e" stroke="#162b42" stroke-width="7"/>
+   <path d="M-38 29Q-31 -18 13 -7Q39 0 36 25L-37 42Z" fill="#f0eee6" stroke="#162b42" stroke-width="7"/>
+   <path d="M-39 26Q-9 6 36 20" fill="none" stroke="#c94c48" stroke-width="5"/>
+   <path d="M65 37L-45 -95" stroke="#e8c77e" stroke-width="13" stroke-linecap="round"/>
+   <path d="M65 37L-45 -95" stroke="#fff0c9" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+   <path d="M67 38L80 24" stroke="#e8c77e" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <!-- baseball -->
+  <g transform="translate(790 118) rotate(28)">
+   <circle r="47" fill="#fffaf0" stroke="#e9e0ce" stroke-width="3"/>
+   <path d="M-24 -39Q-4 -5 -24 39M24 -39Q4 -5 24 39" fill="none" stroke="#cf514b" stroke-width="3"/>
+   <path d="M-29 -25l9 4m-3 12l9 3m-9 10l-3 7m-3 8l-9 3M29 -25l-9 4m3 12l-9 3m9 10l3 7m3 8l9 3" stroke="#cf514b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M730 500l45 0m-22 -22l0 44" stroke="#e8c77e" stroke-width="3" opacity=".8"/>
+ </svg>
+ <div class="wrap">
+  <div class="kicker">A FRIENDLY GAME · A SERIOUS SHOWDOWN</div>
+  <h1><span>THE ANNUAL FRIENDSHIP MATCH</span>中年不服輸<em>盃</em></h1>
+  <p class="hero-copy">年紀可以長大，熱血不能退化。把平常的默契帶上球場，用一場樂樂棒球，留下今年最值得回味的回憶。</p>
+  <div class="hero-meta">
+   <div><b>07:00</b><span>集合報到</span></div>
+   <div><b>07 VS 07</b><span>七人制對抗</span></div>
+   <div><b>5 GAMES</b><span>五戰三勝</span></div>
   </div>
+  <a class="hero-link" href="#schedule">查看活動流程 <i>↗</i></a>
+ </div>
+</section>
+<div class="ticker"><div class="wrap ticker-inner"><span>PLAY HARD <strong>✳</strong> LAUGH LOUD</span><span>RED TEAM VS BLUE TEAM</span><span>ONE TEAM · ONE MEMORY</span></div></div>
 
-  <header class="hero">
-    <div class="eyebrow">2026 · FRIENDS BASEBALL EVENT</div>
-    <div class="baseball">⚾</div>
-    <h1>中年不服輸盃</h1>
-    <div class="subtitle">青春可以退場，勝負不能投降。</div>
-    <div class="hero-tag">OFFICIAL INVITATION</div>
-  </header>
+<section id="info">
+ <div class="wrap">
+  <div class="section-top"><div><span class="section-index">01 / EVENT INFORMATION</span><h2>活動資訊</h2></div><p class="section-desc">集合、開賽、場地與用餐資訊一次掌握。實際比賽場地以主辦單位最後公告為準。</p></div>
+  <div class="event-grid">
+   <div class="event-feature"><span class="mini">FRIENDSHIP BASEBALL DAY</span><h3>一場為朋友而辦的棒球日</h3><p>早上集合、暖身開打，五場賽事以三勝為冠軍門檻。若提前分出勝負，剩餘時間不強制打滿，保留休息與友誼活動。</p></div>
+   <div class="event-stats">
+    <div class="stat"><span>集合時間</span><strong>07:00</strong><small>報到、場地布置</small></div>
+    <div class="stat"><span>隊伍編制</span><strong>7 × 2</strong><small>紅隊與藍隊</small></div>
+    <div class="stat"><span>比賽方式</span><strong>5 / 3</strong><small>五戰三勝制</small></div>
+    <div class="stat"><span>午餐時間</span><strong>13:00</strong><small>賽後聚餐</small></div>
+   </div>
+  </div>
+  <div class="venue-heading"><h3>比賽場地</h3><span>VENUE SHORTLIST · 三擇一</span></div>
+  <div class="venue-list">
+   <article class="venue"><span class="num">OPTION 01</span><strong>瑞興國小</strong><p>新竹縣新豐鄉</p></article>
+   <article class="venue"><span class="num">OPTION 02</span><strong>新豐農場</strong><p>實際場地以最後確認為準</p></article>
+   <article class="venue"><span class="num">OPTION 03</span><strong>埔和國小</strong><p>新竹縣新豐鄉</p></article>
+  </div>
+  <p class="venue-note">※ 以上三處為候選場地，確切地點及使用安排待主辦單位確認。</p>
+ </div>
+</section>
 
-  <main>
-    <section>
-      <div class="container">
-        <h2 class="section-title">這不是一場普通的比賽</h2>
-        <div class="section-sub">THE STORY BEGINS</div>
-        <p class="intro">
-          年紀可以增長，體力可以下降，<br>
-          但我們對勝負的執著，絕對不能輸！<br><br>
-          這一次，不管你是球場老將，還是揮棒新手，<br>
-          都要一起站上球場，打出屬於我們的精彩一局。<br><br>
-          <strong>中年不服輸盃，正式開打！</strong>
-        </p>
-      </div>
-    </section>
+<section id="teams" class="teams-section">
+ <div class="wrap">
+  <div class="section-top"><div><span class="section-index">02 / MEET THE TEAMS</span><h2>紅藍隊伍</h2></div><p class="section-desc">兩隊各 7 人，氣勢先到位。至於實力如何，就交給球場來證明。</p></div>
+  <div class="team-grid">
+   <article class="team-card red"><div class="team-label">01 — RED TEAM</div><div><h3>實力不詳隊</h3><p>深藏不露？還是謎一般的存在。</p></div><div class="team-bottom"><span>RED SIDE · 7 PLAYERS</span><b>紅</b></div></article>
+   <article class="team-card blue"><div class="team-label">02 — BLUE TEAM</div><div><h3>輸了不認隊</h3><p>氣勢不能輸，比分再說。</p></div><div class="team-bottom"><span>BLUE SIDE · 7 PLAYERS</span><b>藍</b></div></article>
+  </div>
+ </div>
+</section>
 
-    <section style="background:#eee5d3;">
-      <div class="container">
-        <h2 class="section-title">賽事資訊</h2>
-        <div class="section-sub">EVENT INFORMATION</div>
+<section id="schedule">
+ <div class="wrap">
+  <div class="section-top"><div><span class="section-index">03 / GAME DAY SCHEDULE</span><h2>活動流程與賽程</h2></div><p class="section-desc">從早上集合到賽後午餐，預留換場與休息時間，讓整天節奏更順暢。</p></div>
+  <div class="schedule-layout">
+   <aside class="schedule-aside"><div class="big-number">05</div><div><h3>GAMES TO THE TITLE</h3><p>五戰三勝｜先取得 3 勝者獲得冠軍</p></div><div class="note">若提前取得三勝，後續場次不強制進行；午餐仍以 13:00 預約時間為主。</div></aside>
+   <div class="timeline">
+    <div class="timeline-row"><div class="timeline-time">07:00–07:30</div><div class="timeline-title">集合、報到、場地布置</div><div class="timeline-detail">器材確認</div></div>
+    <div class="timeline-row"><div class="timeline-time">07:30–07:50</div><div class="timeline-title">暖身、分隊準備</div><div class="timeline-detail">確認棒次</div></div>
+    <div class="timeline-row"><div class="timeline-time">07:50–08:00</div><div class="timeline-title">開場、規則說明</div><div class="timeline-detail">抽籤決定先攻</div></div>
+    <div class="timeline-row match"><div class="timeline-time">08:00–08:40</div><div class="timeline-title">第一戰</div><div class="timeline-detail">正式比賽 · 40 分鐘</div></div>
+    <div class="timeline-row"><div class="timeline-time">08:40–08:50</div><div class="timeline-title">休息、換場</div><div class="timeline-detail">補充水分</div></div>
+    <div class="timeline-row match"><div class="timeline-time">08:50–09:30</div><div class="timeline-title">第二戰</div><div class="timeline-detail">正式比賽 · 40 分鐘</div></div>
+    <div class="timeline-row"><div class="timeline-time">09:30–09:40</div><div class="timeline-title">休息、換場</div><div class="timeline-detail">補充水分</div></div>
+    <div class="timeline-row match"><div class="timeline-time">09:40–10:20</div><div class="timeline-title">第三戰</div><div class="timeline-detail">正式比賽 · 40 分鐘</div></div>
+    <div class="timeline-row"><div class="timeline-time">10:20–10:30</div><div class="timeline-title">休息、換場</div><div class="timeline-detail">補充水分</div></div>
+    <div class="timeline-row match"><div class="timeline-time">10:30–11:10</div><div class="timeline-title">第四戰（視戰況）</div><div class="timeline-detail">正式比賽 · 40 分鐘</div></div>
+    <div class="timeline-row"><div class="timeline-time">11:10–11:20</div><div class="timeline-title">休息、換場</div><div class="timeline-detail">補充水分</div></div>
+    <div class="timeline-row match"><div class="timeline-time">11:20–12:00</div><div class="timeline-title">第五戰（視戰況）</div><div class="timeline-detail">正式比賽 · 40 分鐘</div></div>
+    <div class="timeline-row"><div class="timeline-time">12:00–12:30</div><div class="timeline-title">頒獎、合照、收拾</div><div class="timeline-detail">依實際結束時間調整</div></div>
+    <div class="timeline-row"><div class="timeline-time">12:30–13:00</div><div class="timeline-title">前往餐廳</div><div class="timeline-detail">預留交通時間</div></div>
+    <div class="timeline-row"><div class="timeline-time">13:00</div><div class="timeline-title">午餐集合</div><div class="timeline-detail">上善豆家・遠百竹北店</div></div>
+   </div>
+  </div>
+  <div class="schedule-foot"><strong>五戰三勝說明：</strong>每場勝隊取得 1 勝，先取得 3 勝的隊伍獲得冠軍。若提前分出勝負，剩餘時間自由休息、練習或友誼活動，不強制打滿五場。</div>
+ </div>
+</section>
 
-        <div class="info-grid">
-          <div class="info-card">
-            <div class="label">📅 比賽日期 DATE</div>
-            <div class="value"><span class="pending">待公布</span></div>
-          </div>
-          <div class="info-card">
-            <div class="label">⏰ 活動時間 TIME</div>
-            <div class="value"><span class="pending">待公布</span></div>
-          </div>
-          <div class="info-card">
-            <div class="label">📍 比賽地點 VENUE</div>
-            <div class="value"><span class="pending">待公布</span></div>
-          </div>
-          <div class="info-card">
-            <div class="label">👕 服裝規定 DRESS CODE</div>
-            <div class="value"><span class="pending">待公布</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="rules" class="rules-section">
+ <div class="wrap">
+  <div class="section-top"><div><span class="section-index">04 / OFFICIAL GAME RULES</span><h2>比賽規則</h2></div><p class="section-desc">七人制、全員打擊、不採傳統三出局換邊。簡單明確，讓每位隊員都有上場機會。</p></div>
+  <div class="rule-grid">
+   <article class="rule"><div class="rule-head"><span class="rule-no">01</span><h3>隊伍與賽制</h3></div><p>紅、藍兩隊各 7 人，採五戰三勝；每場 3 局、最多 40 分鐘，先取得 3 勝者為冠軍。</p></article>
+   <article class="rule"><div class="rule-head"><span class="rule-no">02</span><h3>全員打擊</h3></div><p>不採三出局換邊。每隊 7 人依棒次各打一次，完成 7 人打擊後交換攻守；每人每局都有一次打擊機會。</p></article>
+   <article class="rule"><div class="rule-head"><span class="rule-no">03</span><h3>打擊方式</h3></div><p>每位打者最多 3 次揮棒；揮空、界外球都計次。三次仍未擊出界內球，判定出局。</p></article>
+   <article class="rule"><div class="rule-head"><span class="rule-no">04</span><h3>得分方式</h3></div><p>跑者安全返回本壘得 1 分。每半局結束後壘上跑者不帶入下一半局，壘包清空。</p></article>
+   <article class="rule"><div class="rule-head"><span class="rule-no">05</span><h3>出局判定</h3></div><p>合法接殺、持球觸殺，或對被迫進壘的跑者踩壘封殺，均判出局；出局者停止跑壘。</p></article>
+   <article class="rule pending"><div class="rule-head"><span class="rule-no">06</span><h3>時間與平手 <span class="pending-tag">待確認</span></h3></div><p>每場最多 40 分鐘，目標完成 3 局。平手時的決勝方式，請以主辦單位最後確認公告為準。</p></article>
+   <article class="rule"><div class="rule-head"><span class="rule-no">07</span><h3>攻守順序</h3></div><p>第一場抽籤決定先攻；每局輪替先後攻，下一場更換第一局先攻隊伍。</p></article>
+   <article class="rule"><div class="rule-head"><span class="rule-no">08</span><h3>安全第一</h3></div><p>禁止推擠、拉扯、滑壘及故意砸向跑者；揮棒前確認周圍安全，身體不適立即告知裁判。</p></article>
+  </div>
+  <p class="rule-note">每位隊員每局至少有一次打擊機會，讓大家都能參與；比賽以安全、友誼與同樂為最高原則。</p>
+ </div>
+</section>
 
-    <section>
-      <div class="container">
-        <h2 class="section-title">本屆參賽隊伍</h2>
-        <div class="section-sub">MEET THE TEAMS</div>
+<section id="notice">
+ <div class="wrap">
+  <div class="section-top"><div><span class="section-index">05 / DRESS CODE & CHECKLIST</span><h2>服裝規定與攜帶須知</h2></div><p class="section-desc">統一穿著方便辨識與合照，也請準備替換衣物，賽後保持乾爽舒適。</p></div>
+  <div class="notice-grid">
+   <div class="uniform-card"><h3>當日服裝規定</h3><p>請大家統一穿著白色上衣、深色褲子，方便辨識與拍照。</p>
+    <div class="uniform-visual"><div><div class="shirt white"></div><div class="uniform-caption">WHITE TOP</div></div><div><div class="shirt dark"></div><div class="uniform-caption">DARK PANTS</div></div></div>
+   </div>
+   <div class="notice-list">
+    <div class="notice-item"><div class="notice-icon">01</div><div><strong>運動鞋</strong><p>請穿著適合跑動的鞋子，方便場上活動。</p></div></div>
+    <div class="notice-item"><div class="notice-icon">02</div><div><strong>水壺、毛巾</strong><p>記得補充水分及擦汗。</p></div></div>
+    <div class="notice-item"><div class="notice-icon">03</div><div><strong>防曬用品</strong><p>帽子、防曬乳等依天氣準備。</p></div></div>
+    <div class="notice-item"><div class="notice-icon">04</div><div><strong>乾淨替換衣物</strong><p>請另外帶一套乾淨衣服備用。</p></div></div>
+   </div>
+  </div>
+  <div class="warning"><strong>重要提醒：</strong>請再帶一套乾淨衣服更換，以防流汗、淋濕或弄髒，避免著涼感冒。</div>
+ </div>
+</section>
 
-        <div class="teams">
-          <div class="team red">
-            <div class="symbol">🔴</div>
-            <div class="letter">TEAM A · RED</div>
-            <h3>實力不詳隊</h3>
-            <div>實力深不可測，自己也不知道。</div>
-          </div>
-
-          <div class="team blue">
-            <div class="symbol">🔵</div>
-            <div class="letter">TEAM B · BLUE</div>
-            <h3>輸了不認隊</h3>
-            <div>只要不承認，就不算輸。</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section style="background:#eee5d3;">
-      <div class="container">
-        <h2 class="section-title">比賽流程</h2>
-        <div class="section-sub">GAME DAY SCHEDULE</div>
-
-        <div class="schedule">
-          <div class="schedule-item">
-            <strong>集合報到</strong>
-            <div>集合時間與地點待公布</div>
-          </div>
-          <div class="schedule-item">
-            <strong>分隊與賽前準備</strong>
-            <div>確認隊伍、熱身、準備開打</div>
-          </div>
-          <div class="schedule-item">
-            <strong>正式開賽</strong>
-            <div>中年不服輸盃正式開打！</div>
-          </div>
-          <div class="schedule-item">
-            <strong>頒獎與合照</strong>
-            <div>留下值得紀念的勝利（或藉口）</div>
-          </div>
-          <div class="schedule-item">
-            <strong>賽後聚餐</strong>
-            <div>餐廳與時間待公布</div>
-          </div>
-        </div>
-
-        <div class="notice">
-          <h3>⚾ 比賽規則與注意事項</h3>
-          <ul>
-            <li>比賽規則將於確認後正式公告。</li>
-            <li>請穿著指定隊伍服裝或識別配件。</li>
-            <li>請依照活動通知準時抵達。</li>
-            <li>安全第一，友誼第二，勝負第三……才怪！</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta">
-      <h2>準備好上場了嗎？</h2>
-      <p>不管幾歲，站上球場的那一刻，我們都是球員。</p>
-      <p>這一次，拒絕認老！</p>
-      <button id="shareBtn" type="button">分享活動邀請</button>
-      <p id="shareStatus" aria-live="polite" style="font-size:13px;"></p>
-    </section>
-  </main>
-
-  <footer>
-    © 2026 中年不服輸盃 · ALL RIGHTS RESERVED
-    <div>PLAY HARD · STAY YOUNG · NEVER GIVE UP</div>
-  </footer>
-
-  <script>
-    const shareBtn = document.getElementById("shareBtn");
-    const shareStatus = document.getElementById("shareStatus");
-
-    shareBtn.addEventListener("click", async () => {
-      const shareData = {
-        title: "中年不服輸盃",
-        text: "青春可以退場，勝負不能投降！一起來參加中年不服輸盃！",
-        url: window.location.href
-      };
-
-      try {
-        if (navigator.share) {
-          await navigator.share(shareData);
-          shareStatus.textContent = "邀請分享完成！";
-        } else {
-          await navigator.clipboard.writeText(
-            shareData.text + "\n" + shareData.url
-          );
-          shareStatus.textContent = "邀請文字與網址已複製，可以傳給朋友囉！";
-        }
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          shareStatus.textContent = "分享功能暫時無法使用，請直接複製網址分享。";
-        }
-      }
-      
-    });
-  </script>
+<section id="lunch">
+ <div class="wrap">
+  <div class="section-top"><div><span class="section-index">06 / AFTER GAME</span><h2>賽後聚餐</h2></div><p class="section-desc">比賽結束、頒獎合照後，一起吃飯補充體力，替這一天畫下句點。</p></div>
+  <div class="lunch-card">
+   <div><span class="lunch-label">LUNCH GATHERING</span><h3>上善豆家・豆腐鍋定食</h3><p>遠百竹北店｜新竹縣竹北市莊敬北路 18 號 6 樓</p></div>
+   <div class="lunch-time"><strong>13:00</strong><span>LET'S EAT TOGETHER</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><div><div class="footer-title">中年不服輸<span>盃</span> ⚾</div><div class="footer-sub">FRIENDSHIP BASEBALL DAY</div></div><div class="footer-right">年紀可以長大，熱血不能退化。<br>LET'S PLAY BALL!</div></div></footer>
+<script>
+const menuButton=document.querySelector('.menu');
+const nav=document.querySelector('.navlinks');
+document.querySelectorAll('.navlinks a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
+</script>
 </body>
 </html>
+'''
+
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"已建立：{path}（{path.stat().st_size:,} bytes）")
