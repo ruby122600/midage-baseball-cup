@@ -1,869 +1,578 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d2b">
-<title>中年不服輸盃｜2026.12.26 友誼樂樂棒球賽</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
-
+<meta name="theme-color" content="#14283c">
+<title>中年不服輸盃｜友誼樂樂棒球賽</title>
 <style>
-:root {
-  --navy: #101d2b;
-  --navy2: #192c40;
-  --red: #913f48;
-  --blue: #426783;
-  --gold: #c5a66b;
-  --cream: #f5f2eb;
-  --white: #fff;
-  --text: #263443;
-  --muted: #77818a;
-  --line: #e5e0d6;
+:root{
+  --navy:#14283c;
+  --blue:#2878c8;
+  --red:#dc5550;
+  --gold:#f2b94b;
+  --cream:#f7f5ef;
+  --ink:#243447;
+  --muted:#718096;
+  --white:#fff;
 }
-
-* { box-sizing: border-box; scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font-family: 'Noto Sans TC', sans-serif;
-  color: var(--text);
-  background: var(--cream);
-  line-height: 1.8;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.8;
 }
-
-a { color: inherit; text-decoration: none; }
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 99;
-  height: 68px;
-  background: rgba(16,29,43,.96);
-  backdrop-filter: blur(12px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 7%;
-  border-bottom: 1px solid rgba(197,166,107,.3);
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(20,40,60,.96);
+  color:white;display:flex;justify-content:space-between;
+  align-items:center;padding:12px 6%;
+  backdrop-filter:blur(10px);
 }
-
-.logo {
-  color: white;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 3px;
-}
-
-.logo span { color: var(--gold); }
-
-.nav-links {
-  display: flex;
-  gap: 27px;
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: #e5e8eb;
-}
-
-.nav-links a:hover { color: var(--gold); }
-
-.hero {
-  min-height: 660px;
-  position: relative;
-  overflow: hidden;
+.brand{font-weight:900;letter-spacing:2px}
+.nav-links{display:flex;gap:20px;font-size:13px}
+.nav-links a:hover{color:var(--gold)}
+.hero{
+  position:relative;overflow:hidden;
+  min-height:520px;
   background:
-    linear-gradient(90deg, rgba(10,22,35,.97) 0%, rgba(10,22,35,.88) 48%, rgba(10,22,35,.35) 100%),
-    linear-gradient(0deg, rgba(10,22,35,.45), transparent),
-    url("https://images.unsplash.com/photo-1508344928928-7165b0ce7a6b?auto=format&fit=crop&w=2000&q=85");
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: center;
-  padding: 80px 10%;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  right: -90px;
-  bottom: -200px;
-  width: 570px;
-  height: 570px;
-  border: 1px solid rgba(197,166,107,.25);
-  border-radius: 50%;
-  box-shadow: 0 0 0 35px rgba(197,166,107,.035),
-              0 0 0 75px rgba(197,166,107,.025);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 700px;
-}
-
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 22px;
-}
-
-/* 新增：首頁活動日期 */
-.hero-date {
-  display: inline-block;
-  color: var(--gold);
-  font-size: 14px;
-  letter-spacing: 3px;
-  font-weight: 700;
-  margin-bottom: 20px;
-  padding: 8px 16px;
-  border: 1px solid rgba(197,166,107,.55);
-  background: rgba(16,29,43,.35);
-}
-
-.hero h1 {
-  font-family: 'Noto Serif TC', serif;
-  color: white;
-  font-size: clamp(43px, 7vw, 78px);
-  line-height: 1.3;
-  letter-spacing: 5px;
-  margin: 0;
-  font-weight: 900;
-}
-
-.hero h1 span {
-  color: var(--gold);
-  display: block;
-}
-
-.hero-line {
-  width: 70px;
-  height: 3px;
-  background: var(--gold);
-  margin: 30px 0;
-}
-
-.hero p {
-  color: #d7dce1;
-  font-size: 15px;
-  letter-spacing: 2px;
-  line-height: 2;
-}
-
-.hero-tag {
-  display: inline-block;
-  margin-top: 24px;
-  border: 1px solid rgba(197,166,107,.7);
-  color: var(--gold);
-  padding: 9px 22px;
-  letter-spacing: 2px;
-  font-size: 12px;
-}
-
-.section {
-  padding: 95px 8%;
-  max-width: 1300px;
-  margin: auto;
-}
-
-.section-heading {
-  margin-bottom: 45px;
-}
-
-.section-heading .en {
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: var(--gold);
-  font-weight: 800;
-}
-
-.section-heading h2 {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 32px;
-  color: var(--navy);
-  margin: 8px 0;
-  letter-spacing: 2px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 55px;
-  align-items: center;
-}
-
-.intro-copy {
-  font-size: 15px;
-  color: #5c6872;
-  line-height: 2.2;
-}
-
-.intro-visual {
-  min-height: 300px;
-  background: var(--navy);
-  color: white;
-  padding: 40px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.intro-visual::before {
-  content: "";
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border: 1px solid rgba(197,166,107,.35);
-  transform: rotate(45deg);
-  right: -50px;
-  bottom: -90px;
-}
-
-.intro-visual .big-number {
-  font-family: Georgia, serif;
-  font-size: 80px;
-  line-height: 1;
-  color: var(--gold);
-}
-
-.intro-visual p {
-  letter-spacing: 3px;
-  color: #e0e5e9;
-  font-size: 13px;
-}
-
-.teams {
-  background: #eae6dd;
-  padding: 85px 8%;
-}
-
-.team-grid {
-  max-width: 1100px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-}
-
-.team-card {
-  padding: 42px;
-  color: white;
-  min-height: 235px;
-  position: relative;
-  overflow: hidden;
-}
-
-.team-card.red { background: linear-gradient(135deg, #71333d, #a6535c); }
-.team-card.blue { background: linear-gradient(135deg, #243f56, #557b95); }
-
-.team-card::after {
-  content: attr(data-number);
-  position: absolute;
-  right: 15px;
-  bottom: -45px;
-  font-family: Georgia, serif;
-  font-size: 190px;
-  font-weight: bold;
-  opacity: .09;
-}
-
-.team-label {
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: rgba(255,255,255,.7);
-}
-
-.team-card h3 {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 29px;
-  letter-spacing: 3px;
-  margin: 20px 0 10px;
-}
-
-.team-card p {
-  font-size: 13px;
-  color: rgba(255,255,255,.8);
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  background: var(--navy);
-  color: white;
-}
-
-.stat {
-  text-align: center;
-  padding: 34px 10px;
-  border-right: 1px solid rgba(255,255,255,.12);
-}
-
-.stat:last-child { border: none; }
-
-.stat strong {
-  display: block;
-  color: var(--gold);
-  font-family: Georgia, serif;
-  font-size: 38px;
-}
-
-.stat span {
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: #d5dce2;
-}
-
-.schedule-wrap {
-  background: white;
-  padding: 40px;
-  border: 1px solid var(--line);
-}
-
-.schedule {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.schedule th {
-  background: var(--navy);
-  color: white;
-  text-align: left;
-  padding: 15px 20px;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-.schedule td {
-  padding: 15px 20px;
-  border-bottom: 1px solid #eeeae3;
-  font-size: 14px;
-}
-
-.schedule tr:last-child td { border-bottom: none; }
-
-.schedule td:first-child {
-  color: var(--red);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.schedule tr.match td:last-child { font-weight: 700; }
-
-.schedule tr.highlight td {
-  background: #f8f4eb;
-  color: #8c6c35;
-  font-weight: 700;
-}
-
-.notice {
-  margin-top: 20px;
-  padding: 17px 22px;
-  background: #f5f2eb;
-  border-left: 3px solid var(--gold);
-  font-size: 13px;
-  color: #69737b;
-}
-
-.rules {
-  background: var(--navy);
-  color: white;
-}
-
-.rules .section-heading h2 { color: white; }
-
-.rule-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 16px;
-}
-
-.rule-card {
-  background: rgba(255,255,255,.055);
-  border: 1px solid rgba(255,255,255,.12);
-  padding: 27px;
-}
-
-.rule-card .num {
-  font-family: Georgia, serif;
-  color: var(--gold);
-  font-size: 29px;
-}
-
-.rule-card h3 {
-  font-size: 17px;
-  margin: 8px 0 12px;
-  letter-spacing: 1px;
-}
-
-.rule-card ul {
-  padding-left: 19px;
-  color: #c7d0d8;
-  font-size: 13px;
-  line-height: 2.1;
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 20px;
-}
-
-.info-card {
-  background: white;
-  padding: 32px;
-  border: 1px solid var(--line);
-  position: relative;
-}
-
-.info-card .icon {
-  color: var(--gold);
-  font-family: Georgia, serif;
-  font-size: 30px;
-}
-
-.info-card h3 {
-  font-family: 'Noto Serif TC', serif;
-  color: var(--navy);
-  font-size: 21px;
-  margin: 8px 0 14px;
-}
-
-.info-card p, .info-card li {
-  font-size: 14px;
-  color: #66717b;
-  line-height: 2;
-}
-
-.info-card ul { padding-left: 20px; }
-
-.venue-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 15px 0;
-}
-
-.venue-list span {
-  padding: 8px 15px;
-  border: 1px solid #d8d0c2;
-  font-size: 13px;
-  color: var(--navy);
-}
-
-.venue-note {
-  color: var(--red) !important;
-  font-weight: 700;
-}
-
-.restaurant {
-  background: #eae6dd;
-  padding: 80px 8%;
-}
-
-.restaurant-inner {
-  max-width: 1100px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 45px;
-  align-items: center;
-}
-
-.restaurant-mark {
-  background: var(--navy);
-  min-height: 250px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  color: var(--gold);
-  text-align: center;
-  padding: 30px;
-}
-
-.restaurant-mark strong {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 38px;
-  letter-spacing: 5px;
-}
-
-.restaurant-mark span {
-  font-size: 11px;
-  letter-spacing: 4px;
-  margin-top: 10px;
-}
-
-.restaurant-copy h2 {
-  font-family: 'Noto Serif TC', serif;
-  color: var(--navy);
-  font-size: 29px;
-}
-
-.restaurant-copy p {
-  color: #65717a;
-  font-size: 14px;
-}
-
-.footer {
-  background: #0b1520;
-  color: #aeb8c1;
-  text-align: center;
-  padding: 55px 20px;
-}
-
-.footer h2 {
-  font-family: 'Noto Serif TC', serif;
-  color: white;
-  letter-spacing: 5px;
-  font-size: 23px;
-}
-
-.footer .gold {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 11px;
-}
-
-.footer p { font-size: 12px; }
-
-@media(max-width:800px) {
-  nav { padding: 0 5%; }
-  .nav-links { gap: 13px; font-size: 10px; }
-  .logo { font-size: 14px; letter-spacing: 1px; }
-  .hero { min-height: 570px; padding: 60px 7%; background-position: 60% center; }
-  .section { padding: 65px 6%; }
-  .intro-grid, .restaurant-inner { grid-template-columns: 1fr; gap: 25px; }
-  .team-grid, .rule-grid, .info-grid { grid-template-columns: 1fr; }
-  .teams, .restaurant { padding: 65px 6%; }
-  .schedule-wrap { padding: 15px; overflow-x: auto; }
-  .schedule { min-width: 480px; }
-  .schedule td, .schedule th { padding: 12px; }
-  .stats { grid-template-columns: repeat(3,1fr); }
-  .stat strong { font-size: 30px; }
-  .stat span { font-size: 10px; }
-  .team-card { min-height: 200px; }
-}
-
-@media(max-width:420px) {
-  .nav-links { gap: 8px; }
-  .nav-links a { font-size: 9px; }
-  .hero h1 { letter-spacing: 2px; }
-  .section-heading h2 { font-size: 27px; }
-  .hero-date { font-size: 12px; letter-spacing: 2px; }
+    linear-gradient(110deg,rgba(13,31,49,.96),rgba(18,56,82,.78)),
+    repeating-linear-gradient(135deg,#183a52 0 2px,#14283c 2px 8px);
+  color:white;display:flex;align-items:center;
+  padding:75px 8%;
+}
+.hero:after{
+  content:"";position:absolute;width:430px;height:430px;
+  right:-80px;bottom:-170px;border:3px solid rgba(255,255,255,.15);
+  border-radius:50%;box-shadow:0 0 0 55px rgba(255,255,255,.04),
+  0 0 0 110px rgba(255,255,255,.03);
+}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.kicker{color:var(--gold);letter-spacing:5px;font-size:13px;font-weight:800}
+.hero h1{font-size:clamp(42px,7vw,78px);line-height:1.15;margin:20px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:17px;color:#d9e5ef}
+.hero-label{
+  display:inline-block;border:1px solid rgba(255,255,255,.45);
+  border-radius:30px;padding:7px 18px;margin-top:15px;font-size:13px;
+}
+.baseball{
+  position:absolute;right:12%;top:19%;font-size:clamp(100px,18vw,210px);
+  transform:rotate(-22deg);opacity:.9;
+}
+section{padding:76px 7%;scroll-margin-top:65px}
+.section-head{margin-bottom:30px}
+.eyebrow{color:var(--red);font-size:12px;letter-spacing:3px;font-weight:900}
+h2{font-size:32px;color:var(--navy);margin:5px 0}
+.subtitle{color:var(--muted);font-size:14px}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.info-card{
+  background:white;padding:24px;border-radius:16px;
+  border-bottom:4px solid var(--gold);
+  box-shadow:0 7px 25px rgba(20,40,60,.06);
+}
+.info-card .icon{font-size:27px}
+.info-card small{display:block;color:var(--muted)}
+.info-card strong{font-size:20px;color:var(--navy)}
+.dark{background:var(--navy);color:white}
+.dark h2{color:white}
+.dark .subtitle{color:#b9cad8}
+.schedule{max-width:850px;margin:auto}
+.timeline{border-left:2px solid #56748d;margin-left:12px;padding-left:28px}
+.time-item{position:relative;padding:0 0 27px}
+.time-item:before{
+  content:"";position:absolute;left:-36px;top:8px;
+  width:13px;height:13px;border-radius:50%;
+  background:var(--gold);border:3px solid var(--navy);
+}
+.time{color:var(--gold);font-weight:900;font-size:17px}
+.time-item strong{display:block;font-size:18px}
+.time-item p{margin:2px 0;color:#c4d1dc;font-size:14px}
+.notice{
+  background:#fff6df;color:#76551c;border-left:4px solid var(--gold);
+  border-radius:8px;padding:15px 18px;font-size:14px;margin-top:20px;
+}
+.venue{
+  background:white;border-radius:18px;padding:28px;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:25px;
+}
+.venue-art{
+  background:linear-gradient(145deg,#1c634b,#32805c);
+  min-height:210px;border-radius:14px;display:grid;place-items:center;
+  color:white;font-size:70px;
+}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.team{
+  border-radius:18px;padding:25px;color:white;position:relative;overflow:hidden;
+}
+.team.red{background:linear-gradient(135deg,#c94c4b,#ed7770)}
+.team.blue{background:linear-gradient(135deg,#245b9d,#398ed6)}
+.team h3{font-size:27px;margin:0}
+.team strong{font-size:43px}
+.team p{margin:0}
+.people{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px
+}
+.person{
+  background:white;border-radius:13px;padding:20px;text-align:center;
+  border:1px solid #e8e9eb;
+}
+.person strong{font-size:30px;color:var(--navy)}
+.match-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.match{
+  background:white;padding:22px;border-radius:15px;
+  border:1px solid #e8e9eb;
+}
+.match .number{font-size:12px;color:var(--red);font-weight:900;letter-spacing:2px}
+.match h3{font-size:21px;color:var(--navy);margin:5px 0}
+.match p{font-size:14px;color:var(--muted);margin:0}
+.star-match{
+  background:linear-gradient(120deg,#192f48,#315c7d);
+  color:white;border-radius:18px;padding:30px;margin-top:20px;
+}
+.star-match h3{color:var(--gold);font-size:25px;margin:0}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rule{
+  background:white;padding:23px;border-radius:15px;
+  border-top:4px solid var(--blue);
+}
+.rule h3{margin:0 0 10px;color:var(--navy);font-size:19px}
+.rule p,.rule li{font-size:14px;color:#536273}
+.rule ul{padding-left:20px;margin-bottom:0}
+.highlight{
+  background:#fff4dc;border-radius:10px;padding:13px;
+  color:#76551c;font-weight:700;font-size:14px;margin-top:12px;
+}
+.sudden{
+  background:linear-gradient(135deg,#263e59,#14283c);
+  color:white;border-radius:20px;padding:30px;margin-top:20px;
+}
+.sudden h3{color:var(--gold);font-size:25px;margin-top:0}
+.sudden li{margin:8px 0;color:#e0e9f0}
+.clothing{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.cloth-card{
+  background:white;border-radius:16px;padding:25px;
+}
+.cloth-card h3{color:var(--navy)}
+.color-swatch{display:flex;gap:12px;margin:15px 0}
+.swatch{width:65px;height:65px;border-radius:12px}
+.white{background:#fff;border:1px solid #ddd}
+.black{background:#26303a}
+.checklist{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.check{
+  display:flex;align-items:center;gap:12px;
+  background:white;padding:15px 17px;border-radius:12px;
+  font-size:14px;cursor:pointer;
+}
+.check input{width:18px;height:18px;accent-color:var(--blue)}
+.check:has(input:checked){background:#e9f4ec;color:#467c56}
+.restaurant{
+  background:linear-gradient(120deg,#fff,#f6eadb);
+  border-radius:20px;padding:32px;display:flex;
+  justify-content:space-between;gap:20px;align-items:center;
+}
+.restaurant h3{font-size:30px;color:#74442b;margin:0}
+.restaurant .time-big{font-size:40px;color:var(--red);font-weight:900}
+footer{
+  background:#0d1d2b;color:#b9c7d4;text-align:center;
+  padding:35px 15px;font-size:13px;
+}
+footer strong{color:var(--gold);font-size:18px}
+.top{
+  position:fixed;bottom:20px;right:20px;background:var(--gold);
+  color:var(--navy);border:0;border-radius:50%;width:45px;height:45px;
+  font-size:20px;cursor:pointer;box-shadow:0 4px 15px #0002;
+}
+@media(max-width:800px){
+  .nav-links{display:none}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .venue{grid-template-columns:1fr}
+  .rules{grid-template-columns:1fr}
+  .baseball{right:3%;top:5%;opacity:.35}
+}
+@media(max-width:520px){
+  section{padding:55px 5%}
+  .hero{min-height:440px;padding:55px 6%}
+  .team-grid,.match-grid,.people,.clothing,.checklist{grid-template-columns:1fr}
+  .restaurant{display:block}
+  .info-card{padding:16px}
 }
 </style>
 </head>
-
 <body>
 
-<nav>
-  <div class="logo">中年不服輸<span>盃</span></div>
+<nav class="nav">
+  <div class="brand">⚾ 中年不服輸盃</div>
   <div class="nav-links">
-    <a href="#about">賽事介紹</a>
-    <a href="#schedule">賽程</a>
-    <a href="#rules">比賽規則</a>
     <a href="#info">活動資訊</a>
+    <a href="#schedule">活動流程</a>
+    <a href="#teams">分隊</a>
+    <a href="#matches">賽程</a>
+    <a href="#rules">比賽規則</a>
+    <a href="#packing">行前準備</a>
   </div>
 </nav>
 
 <header class="hero">
+  <div class="baseball">⚾</div>
   <div class="hero-content">
-    <div class="eyebrow">FRIENDSHIP TEEBALL TOURNAMENT</div>
-
-    <!-- 新增：首頁活動日期 -->
-    <div class="hero-date">2026.12.26（SATURDAY）</div>
-
+    <div class="kicker">FRIENDSHIP BASEBALL DAY</div>
     <h1>中年不服輸<span>盃</span></h1>
-    <div class="hero-line"></div>
-    <p>歲月可以增加年紀，<br>但不能澆熄我們對比賽的熱情。</p>
-    <div class="hero-tag">一場關於熱血、友誼與不服輸的比賽</div>
+    <p>年紀不是問題，輸贏也不是唯一目的。<br>
+    一起上場、一起揮棒、一起創造回憶！</p>
+    <div class="hero-label">RED TEAM × BLUE TEAM ｜ FRIENDSHIP GAME</div>
   </div>
 </header>
 
-<section class="section" id="about">
-  <div class="section-heading">
-    <div class="en">ABOUT THE EVENT</div>
-    <h2>賽事介紹</h2>
-    <p>不只是比賽，更是一起創造回憶的日子。</p>
+<section id="info">
+  <div class="section-head">
+    <div class="eyebrow">EVENT INFORMATION</div>
+    <h2>活動基本資訊</h2>
+    <div class="subtitle">當天集合、場地與參賽資訊</div>
   </div>
-
-  <div class="intro-grid">
-    <div class="intro-copy">
-      <p>
-        中年不服輸盃，是一場專屬朋友們的樂樂棒球賽。
-        不論平常有沒有運動習慣，這一天都放下日常身分，
-        回到球場上，認真揮棒、全力奔跑。
-      </p>
-      <p>
-        不追求職業級的技術，只追求公平、熱情與歡樂。
-        贏球值得慶祝，輸球也要有風度——當然，嘴上可以不認輸。
-      </p>
-    </div>
-
-    <div class="intro-visual">
-      <div class="big-number">01</div>
-      <p>PLAY WITH PASSION</p>
-      <p>比賽精神｜安全・公平・友誼</p>
-    </div>
-  </div>
-</section>
-
-<section class="teams">
-  <div class="section-heading" style="max-width:1100px;margin:0 auto 35px;">
-    <div class="en">THE TEAMS</div>
-    <h2>參賽隊伍</h2>
-    <p>兩隊集結，正式開戰。</p>
-  </div>
-
-  <div class="team-grid">
-    <div class="team-card red" data-number="R">
-      <div class="team-label">TEAM RED</div>
-      <h3>實力不詳隊</h3>
-      <p>紅色代表熱情，實力就先保密。</p>
-    </div>
-
-    <div class="team-card blue" data-number="B">
-      <div class="team-label">TEAM BLUE</div>
-      <h3>輸了不認隊</h3>
-      <p>藍色代表冷靜，輸贏當然另當別論。</p>
-    </div>
-  </div>
-</section>
-
-<div class="stats">
-  <div class="stat">
-    <strong>07</strong>
-    <span>每隊基本人數</span>
-  </div>
-  <div class="stat">
-    <strong>05</strong>
-    <span>五戰三勝制</span>
-  </div>
-  <div class="stat">
-    <strong>40'</strong>
-    <span>單場時間上限</span>
-  </div>
-</div>
-
-<section class="section" id="schedule">
-  <div class="section-heading">
-    <div class="en">EVENT SCHEDULE</div>
-    <h2>活動流程與賽程</h2>
-    <p>請準時抵達，讓比賽順利展開。</p>
-  </div>
-
-  <div class="schedule-wrap">
-    <table class="schedule">
-      <thead>
-        <tr><th>時間</th><th>活動內容</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>07:00–07:30</td><td>報到、場地及器材準備</td></tr>
-        <tr><td>07:30–07:50</td><td>暖身及練習</td></tr>
-        <tr><td>07:50–08:00</td><td>開場、規則及安全說明</td></tr>
-        <tr class="match"><td>08:00–08:40</td><td>第一場比賽</td></tr>
-        <tr><td>08:40–08:50</td><td>休息</td></tr>
-        <tr class="match"><td>08:50–09:30</td><td>第二場比賽</td></tr>
-        <tr><td>09:30–09:40</td><td>休息</td></tr>
-        <tr class="match"><td>09:40–10:20</td><td>第三場比賽</td></tr>
-        <tr><td>10:20–10:30</td><td>休息</td></tr>
-        <tr class="match"><td>10:30–11:10</td><td>第四場比賽（視戰況進行）</td></tr>
-        <tr><td>11:10–11:20</td><td>休息</td></tr>
-        <tr class="match"><td>11:20–12:00</td><td>第五場比賽（視戰況進行）</td></tr>
-        <tr class="highlight"><td>12:00–12:30</td><td>頒獎、拍照及場地整理</td></tr>
-        <tr><td>12:30–13:00</td><td>前往餐廳</td></tr>
-        <tr class="highlight"><td>13:00 起</td><td>賽後聚餐・豆腐鍋</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="notice">
-    ※ 採五戰三勝制，若提前取得三勝，後續正式比賽即結束，剩餘時間可自由練習或休息。
-  </div>
-</section>
-
-<section class="rules" id="rules">
-  <div class="section">
-    <div class="section-heading">
-      <div class="en">GAME REGULATIONS</div>
-      <h2>比賽簡易規則</h2>
-      <p style="color:#aebbc6;">請所有參賽者於賽前詳閱，共同維護比賽公平與安全。</p>
-    </div>
-
-    <div class="rule-grid">
-
-      <div class="rule-card">
-        <div class="num">01</div>
-        <h3>比賽制度</h3>
-        <ul>
-          <li>紅隊對戰藍隊，採五戰三勝制。</li>
-          <li>每場固定 3 局，時間上限 40 分鐘。</li>
-          <li>不採傳統三出局制，完成當局打擊名額後才交換攻守。</li>
-        </ul>
-      </div>
-
-      <div class="rule-card">
-        <div class="num">02</div>
-        <h3>打擊規則</h3>
-        <ul>
-          <li>每位打者最多揮棒 3 次，落空及界外球均計次。</li>
-          <li>3 次揮棒仍未擊出界內球，判定出局。</li>
-          <li>球落在界內或壓在線上，即為有效擊球。</li>
-          <li>每局可重新安排打擊順序。</li>
-        </ul>
-      </div>
-
-      <div class="rule-card">
-        <div class="num">03</div>
-        <h3>跑壘及得分</h3>
-        <ul>
-          <li>依序經過一、二、三壘，最後返回本壘。</li>
-          <li>每位跑壘員安全返回本壘得 1 分。</li>
-          <li>飛球遭接殺、跑壘員遭觸殺或合法封殺，均判定出局。</li>
-          <li>每局攻守結束後清空壘包。</li>
-          <li>球出界時停止跑壘，停留在當下已抵達的壘包。</li>
-        </ul>
-      </div>
-
-      <div class="rule-card">
-        <div class="num">04</div>
-        <h3>攻守及人數</h3>
-        <ul>
-          <li>第一場先攻由猜拳決定，同場每局輪流先攻。</li>
-          <li>正常情況下所有隊員都要上場，不安排輪休。</li>
-          <li>若臨時人數不一致，由人數較多的一隊安排休息；休息者當局不得打擊或守備。</li>
-          <li>若一隊只有 6 人，缺少的第 7 個打擊名額直接跳過，不算出局，也不由其他人補打。</li>
-          <li>可事先指定代跑員，臨時替補由主辦人協調。</li>
-        </ul>
-      </div>
-
-      <div class="rule-card">
-        <div class="num">05</div>
-        <h3>時間及勝負</h3>
-        <ul>
-          <li>第 35 分鐘提醒，滿 40 分鐘立即停止。</li>
-          <li>以停止當下的實際比分判定勝負。</li>
-          <li>若平手，進行一人一棒驟死賽。</li>
-          <li>雙方各派一位打者揮棒一次，擊出界內球為成功；若結果相同，繼續下一輪。</li>
-        </ul>
-      </div>
-
-      <div class="rule-card">
-        <div class="num">06</div>
-        <h3>安全及爭議處理</h3>
-        <ul>
-          <li>允許滑壘，但禁止故意推人、拉人、阻擋及衝撞。</li>
-          <li>揮棒前確認周圍安全；受傷或器材損壞時立即暫停。</li>
-          <li>不設專職裁判，由參賽者互相提醒及判定。</li>
-          <li>爭議先由雙方隊長協調，無法達成共識時由主辦人裁定。</li>
-          <li>下雨天自動延期；場地濕滑或有安全疑慮時暫停或延期。</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section class="section" id="info">
-  <div class="section-heading">
-    <div class="en">EVENT INFORMATION</div>
-    <h2>活動資訊</h2>
-    <p>比賽當天請留意以下事項。</p>
-  </div>
-
   <div class="info-grid">
+    <div class="info-card"><div class="icon">📅</div><small>活動日期</small><strong>依主辦公告</strong></div>
+    <div class="info-card"><div class="icon">⏰</div><small>集合時間</small><strong>07:00</strong></div>
+    <div class="info-card"><div class="icon">📍</div><small>比賽地點</small><strong>依主辦公告</strong></div>
+    <div class="info-card"><div class="icon">⚾</div><small>參賽選手</small><strong>20 人</strong></div>
+  </div>
+  <div class="notice">
+    請準時集合，報到後進行抽籤、分隊、隊長選出及比賽說明。
+    實際活動日期與場地以主辦人最後公告為準。
+  </div>
+</section>
 
-    <!-- 新增：活動日期資訊 -->
-    <div class="info-card">
-      <div class="icon">01 / DATE</div>
-      <h3>活動日期</h3>
-      <p><strong>2026 年 12 月 26 日（星期六）</strong></p>
-      <p>活動時間：07:00 開始報到</p>
-    </div>
-
-    <div class="info-card">
-      <div class="icon">02 / VENUE</div>
-      <h3>比賽場地</h3>
-      <p>以下三處場地擇一使用：</p>
-      <div class="venue-list">
-        <span>瑞興國小</span>
-        <span>新豐農場</span>
-        <span>埔和國小</span>
+<section id="schedule" class="dark">
+  <div class="section-head">
+    <div class="eyebrow">DAY SCHEDULE</div>
+    <h2>活動時間流程</h2>
+    <div class="subtitle">一起準備、一起比賽、一起留下回憶</div>
+  </div>
+  <div class="schedule">
+    <div class="timeline">
+      <div class="time-item">
+        <div class="time">07:00</div>
+        <strong>集合報到</strong>
+        <p>選手報到、確認人數及個人物品。</p>
       </div>
-      <p class="venue-note">※ 最終比賽場地由主辦人另行公布。</p>
+      <div class="time-item">
+        <div class="time">報到後</div>
+        <strong>抽籤分隊</strong>
+        <p>女生、男生、小朋友依序抽籤，分配紅藍隊。</p>
+      </div>
+      <div class="time-item">
+        <div class="time">分隊完成</div>
+        <strong>選出隊長、安排 A／B 組</strong>
+        <p>確認隊員名單、打擊順序及比賽規則。</p>
+      </div>
+      <div class="time-item">
+        <div class="time">上午</div>
+        <strong>第一至第四場</strong>
+        <p>紅藍 A、B 組交叉對戰。</p>
+      </div>
+      <div class="time-item">
+        <div class="time">接續進行</div>
+        <strong>第五場：明星選手賽</strong>
+        <p>雙方各派出五位打擊選手，進行最後對決。</p>
+      </div>
+      <div class="time-item">
+        <div class="time">賽後</div>
+        <strong>頒獎、合照、整理場地</strong>
+        <p>大合照、收拾器材及更換乾淨衣物。</p>
+      </div>
+      <div class="time-item">
+        <div class="time">13:30</div>
+        <strong>賽後聚餐</strong>
+        <p>新屋建業鵝肉，14大5小，共19人。</p>
+      </div>
     </div>
-
-    <div class="info-card">
-      <div class="icon">03 / DRESS CODE</div>
-      <h3>服裝規定</h3>
-      <ul>
-        <li>白色上衣、黑色褲子。</li>
-        <li>紅隊配戴紅色臂章，藍隊配戴藍色臂章。</li>
-        <li>請另外攜帶一套乾淨換洗衣物。</li>
-        <li>建議攜帶毛巾，以免流汗、髒污或著涼。</li>
-      </ul>
-    </div>
-
-    <div class="info-card">
-      <div class="icon">04 / EQUIPMENT</div>
-      <h3>比賽器材</h3>
-      <p>活動統一使用主辦方準備的樂樂棒球組，包含球棒、球及打擊座。</p>
-      <p>特別感謝何峰友情贊助。</p>
-    </div>
-
-    <div class="info-card">
-      <div class="icon">05 / REMINDER</div>
-      <h3>活動提醒</h3>
-      <ul>
-        <li>請準時抵達，勿影響比賽進度。</li>
-        <li>賽前務必完成暖身。</li>
-        <li>注意自身身體狀況及場地安全。</li>
-        <li>下雨天活動自動延期，另行通知。</li>
-      </ul>
-    </div>
-
+  </div>
+  <div class="notice">
+    比賽單場上限40分鐘。各場實際開始時間依現場進度調整；
+    請預留前往餐廳的交通時間。
   </div>
 </section>
 
-<section class="restaurant">
-  <div class="restaurant-inner">
-    <div class="restaurant-mark">
-      <strong>豆腐鍋</strong>
-      <span>AFTER GAME GATHERING</span>
+<section id="venue">
+  <div class="section-head">
+    <div class="eyebrow">VENUE</div>
+    <h2>比賽場地</h2>
+  </div>
+  <div class="venue">
+    <div>
+      <h3>📍 比賽地點：依主辦公告</h3>
+      <p>場地確認後，將於此更新正式地址及交通資訊。</p>
+      <p>請參賽者留意主辦人最新通知，避免跑錯場地。</p>
     </div>
-
-    <div class="restaurant-copy">
-      <div class="eyebrow">LET'S HAVE A GOOD MEAL</div>
-      <h2>賽後聚餐</h2>
-      <p>
-        比賽結束後，讓我們一起享用美食，
-        好好補充體力，也為這一天留下美好的回憶。
-      </p>
-      <p><strong>餐廳：</strong>上善豆家・遠百竹北店</p>
-      <p><strong>時間：</strong>13:00 起</p>
-      <p><strong>餐點：</strong>豆腐鍋</p>
-    </div>
+    <div class="venue-art">⚾</div>
   </div>
 </section>
 
-<footer class="footer">
-  <div class="gold">FRIENDSHIP · SPORTSMANSHIP · PASSION</div>
-  <h2>中年不服輸盃</h2>
-  <p>年紀不是限制，熱血永遠不打烊。</p>
-  <p>2026.12.26 SATURDAY</p>
-  <p>© 2026 FRIENDSHIP TEEBALL TOURNAMENT</p>
+<section id="teams">
+  <div class="section-head">
+    <div class="eyebrow">TEAM INFORMATION</div>
+    <h2>參賽人數與隊伍配置</h2>
+    <div class="subtitle">目前共20位選手，紅藍兩隊各10人</div>
+  </div>
+  <div class="people">
+    <div class="person"><small>男生</small><br><strong>12</strong> 人</div>
+    <div class="person"><small>女生</small><br><strong>6</strong> 人</div>
+    <div class="person"><small>小朋友</small><br><strong>2</strong> 人</div>
+  </div>
+  <div class="team-grid" style="margin-top:20px">
+    <div class="team red">
+      <h3>🔴 RED TEAM</h3><strong>10</strong><p>紅隊｜實力不詳隊</p>
+      <p>A組5人・B組5人</p>
+    </div>
+    <div class="team blue">
+      <h3>🔵 BLUE TEAM</h3><strong>10</strong><p>藍隊｜輸了不認隊</p>
+      <p>A組5人・B組5人</p>
+    </div>
+  </div>
+  <div class="notice">
+    抽籤配置：女生紅3／藍3；男生紅6／藍6；小朋友紅1／藍1。
+    主辦、攝影及計分工作人員不列入20位選手。
+  </div>
+</section>
+
+<section id="matches" style="background:#edf1f4">
+  <div class="section-head">
+    <div class="eyebrow">MATCH SCHEDULE</div>
+    <h2>五場比賽賽程</h2>
+    <div class="subtitle">前四場 A、B 組交叉對戰，最後一場明星選手賽</div>
+  </div>
+  <div class="match-grid">
+    <div class="match">
+      <div class="number">GAME 01</div>
+      <h3>紅隊 A 組 vs 藍隊 A 組</h3>
+      <p>第一場正式對戰。</p>
+    </div>
+    <div class="match">
+      <div class="number">GAME 02</div>
+      <h3>第一場對戰雙方交換攻守</h3>
+      <p>依原定攻守順序進行第二場。</p>
+    </div>
+    <div class="match">
+      <div class="number">GAME 03</div>
+      <h3>紅隊 A 組 vs 藍隊 B 組</h3>
+      <p>A、B 組交叉對戰。</p>
+    </div>
+    <div class="match">
+      <div class="number">GAME 04</div>
+      <h3>紅隊 B 組 vs 藍隊 A 組</h3>
+      <p>A、B 組交叉對戰。</p>
+    </div>
+  </div>
+  <div class="star-match">
+    <div class="number" style="color:#f2b94b">GAME 05 · FINAL</div>
+    <h3>🏆 紅藍明星選手賽</h3>
+    <p>每隊由隊長安排5位明星打擊選手，另外5位隊員負責守備。</p>
+    <p>若第五場結束仍平手，進入驟死賽，直到分出勝負。</p>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="section-head">
+    <div class="eyebrow">GAME RULES</div>
+    <h2>完整比賽規則</h2>
+    <div class="subtitle">公平、安全、友誼第一，所有選手依共同規則進行</div>
+  </div>
+  <div class="rules">
+    <div class="rule">
+      <h3>01｜基本賽制</h3>
+      <ul>
+        <li>紅隊與藍隊進行五場比賽。</li>
+        <li>前四場採 A、B 組交叉對戰。</li>
+        <li>每場以三局為原則。</li>
+        <li>每場比賽最多40分鐘。</li>
+        <li>每局為雙方各完成一次攻守。</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>02｜分組與名單</h3>
+      <ul>
+        <li>每隊10人，A組5人、B組5人。</li>
+        <li>依女生、男生、小朋友分別抽籤。</li>
+        <li>各隊選出隊長。</li>
+        <li>隊長與隊員確認 A、B 組名單。</li>
+        <li>前四場名單確認後不得任意更換。</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>03｜打擊規則</h3>
+      <ul>
+        <li>每位選手每場、每局有3次打擊機會。</li>
+        <li>三次打擊均採相同的5公尺判定標準。</li>
+        <li>禁止短打，必須正常揮棒。</li>
+        <li>以本壘為中心，半徑5公尺為限制範圍。</li>
+        <li>擊球後落地彈跳超過5公尺，判定安打。</li>
+        <li>球壓到5公尺界線也算安打。</li>
+        <li>未超過5公尺或擊球出界，判定出局。</li>
+      </ul>
+      <div class="highlight">5公尺判定適用於每一次打擊，不限第三球。</div>
+    </div>
+    <div class="rule">
+      <h3>04｜跑壘與得分</h3>
+      <ul>
+        <li>每位選手安全回到本壘得1分。</li>
+        <li>擊出安打後依現場球況跑壘。</li>
+        <li>依裁判判定進行出局及攻守處理。</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>05｜攻守與局數</h3>
+      <ul>
+        <li>每局雙方各完成一次攻守。</li>
+        <li>採輪流打擊方式。</li>
+        <li>每場最多40分鐘。</li>
+        <li>攻守及打擊輪替依現場裁判指示。</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>06｜場上公平原則</h3>
+      <ul>
+        <li>所有選手依確認名單參賽。</li>
+        <li>遵守裁判判定，不爭執判決。</li>
+        <li>注意跑壘及守備安全。</li>
+        <li>友誼交流，避免危險碰撞。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sudden">
+    <div class="eyebrow" style="color:#f2b94b">SUDDEN DEATH</div>
+    <h3>⚡ 驟死賽｜第五場平手時啟動</h3>
+    <p>第五場明星選手賽若雙方平手，才進入驟死賽。</p>
+    <ol>
+      <li>沿用第五場相同的5位明星打擊選手，不重新挑選。</li>
+      <li>每次由一位明星選手打一球，雙方輪流打擊。</li>
+      <li>守備由其餘5位隊員負責。</li>
+      <li>守備位置為一壘、二壘、三壘及兩位游擊手。</li>
+      <li>每輪都必須更換守備人員，以示公平。</li>
+      <li>打擊順序由隊長事先安排，開始後不得更換。</li>
+      <li>依本壘半徑5公尺規則判定是否成功上壘。</li>
+      <li>若一方成功上壘，另一方未能上壘，成功的一方獲勝。</li>
+      <li>若雙方都成功上壘，繼續下一輪，直到分出勝負。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="clothing" style="background:#edf1f4">
+  <div class="section-head">
+    <div class="eyebrow">DRESS CODE</div>
+    <h2>服裝規定｜拍照統一</h2>
+    <div class="subtitle">請大家配合穿著，讓團體照整齊好看！</div>
+  </div>
+  <div class="clothing">
+    <div class="cloth-card">
+      <h3>👕 上衣：白色</h3>
+      <div class="color-swatch"><div class="swatch white"></div></div>
+      <p>請穿著白色上衣，方便活動拍照統一視覺。</p>
+    </div>
+    <div class="cloth-card">
+      <h3>👖 褲子：深色</h3>
+      <div class="color-swatch"><div class="swatch black"></div></div>
+      <p>請穿著深色褲子，建議以方便跑動的運動褲為主。</p>
+    </div>
+  </div>
+  <div class="notice">
+    ⚠️ 請額外攜帶一套乾淨衣服，活動結束後更換，
+    避免流汗或衣物潮濕造成著涼。
+  </div>
+</section>
+
+<section id="packing">
+  <div class="section-head">
+    <div class="eyebrow">WHAT TO BRING</div>
+    <h2>個人必備物品</h2>
+    <div class="subtitle">出門前逐項檢查，避免當天手忙腳亂！可以直接勾選。</div>
+  </div>
+  <h3>👕 衣物與盥洗用品</h3>
+  <div class="checklist">
+    <label class="check"><input type="checkbox"> 白色上衣（活動服裝）</label>
+    <label class="check"><input type="checkbox"> 深色褲子</label>
+    <label class="check"><input type="checkbox"> 備用乾淨衣物一套</label>
+    <label class="check"><input type="checkbox"> 乾淨襪子</label>
+    <label class="check"><input type="checkbox"> 毛巾／擦汗巾</label>
+    <label class="check"><input type="checkbox"> 盥洗用品</label>
+    <label class="check"><input type="checkbox"> 個人替換衣物袋</label>
+    <label class="check"><input type="checkbox"> 衛生紙／濕紙巾</label>
+  </div>
+
+  <h3 style="margin-top:35px">💧 飲水與防護用品</h3>
+  <div class="checklist">
+    <label class="check"><input type="checkbox"> 個人飲用水（建議充足）</label>
+    <label class="check"><input type="checkbox"> 水壺／保溫瓶</label>
+    <label class="check"><input type="checkbox"> 防曬用品</label>
+    <label class="check"><input type="checkbox"> 帽子</label>
+    <label class="check"><input type="checkbox"> 個人藥品</label>
+    <label class="check"><input type="checkbox"> 防蚊用品</label>
+    <label class="check"><input type="checkbox"> 個人隨身包</label>
+    <label class="check"><input type="checkbox"> 手機及行動電源</label>
+  </div>
+
+  <h3 style="margin-top:35px">⚾ 其他個人物品</h3>
+  <div class="checklist">
+    <label class="check"><input type="checkbox"> 運動鞋</label>
+    <label class="check"><input type="checkbox"> 備用鞋／拖鞋</label>
+    <label class="check"><input type="checkbox"> 個人零錢及證件</label>
+    <label class="check"><input type="checkbox"> 兒童個人物品（如適用）</label>
+  </div>
+  <div class="notice">
+    請依自己的需求準備足夠飲水、替換衣物及個人盥洗用品。
+    戶外活動請注意防曬、補水與自身安全。
+  </div>
+</section>
+
+<section id="restaurant">
+  <div class="section-head">
+    <div class="eyebrow">AFTER GAME DINNER</div>
+    <h2>賽後聚餐</h2>
+    <div class="subtitle">比賽結束，一起吃飯聊天！</div>
+  </div>
+  <div class="restaurant">
+    <div>
+      <div style="color:#a16d43;font-weight:800;letter-spacing:3px">DINNER LOCATION</div>
+      <h3>新屋建業鵝肉</h3>
+      <p>桃園市新屋區</p>
+      <p>賽後聚餐，請大家準時前往。</p>
+      <p><strong>聚餐人數：14大5小，共19人</strong></p>
+    </div>
+    <div>
+      <div class="time-big">13:30</div>
+      <div style="color:#8b6046">用餐時間</div>
+    </div>
+  </div>
+  <div class="notice">
+    請注意：聚餐人數與參賽人數分開統計。
+    參賽選手20人；聚餐預計14位成人、5位小朋友，共19人。
+  </div>
+</section>
+
+<section style="text-align:center;background:#f2b94b;padding:55px 7%">
+  <div style="font-size:45px">🏆 ⚾ 🏆</div>
+  <h2 style="color:#14283c">輸贏其次，回憶第一！</h2>
+  <p style="color:#59451e">中年不服輸盃，期待大家一起上場！</p>
+  <strong style="font-size:20px;color:#14283c">LET'S PLAY BALL!</strong>
+</section>
+
+<footer>
+  <strong>中年不服輸盃</strong>
+  <p>FRIENDSHIP BASEBALL DAY</p>
+  <p>主辦單位保留活動流程及現場安排調整權利。</p>
 </footer>
+
+<button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到頂部">↑</button>
 
 </body>
 </html>
